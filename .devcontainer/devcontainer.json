@@ -1,0 +1,32 @@
+{
+    "name": "Node.js & Gemini CLI Dev Environment",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspaces/container",
+    
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "dsznajder.es7-react-js-snippets",
+                "ms-azuretools.vscode-docker",
+                "github.copilot"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+
+    "remoteUser": "node",
+    "containerUser": "node",
+    "updateRemoteUserUID": true,
+
+    // Podman環境でのパス解決を助けるための追加設定
+    "overrideCommand": true,
+
+    "postCreateCommand": "gemini --version",
+
+    "forwardPorts": [3000, 5173]
+}

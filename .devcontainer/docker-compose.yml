@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    volumes:
+      # プロジェクトルートをマウント。
+      # Podman-composeでのパス誤認を防ぐため、相対パスの解釈をVSCode側に委ねる設定を検討。
+      - ..:/workspaces/container:Z
+      # ホストのGemini設定をマウント（APIキーの共有）
+      - ${HOME:-~}/.gemini:/home/node/.gemini:ro,Z
+    
+    working_dir: /workspaces/container
+
+    # コンテナが終了しないようにする
+    command: /bin/sh -c "while sleep 1000; do :; done"
+
+    ports:
+      - "3000:3000"
+      - "5173:5173"
